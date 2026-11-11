@@ -155,7 +155,7 @@ button.ghost:hover{border-color:var(--magenta);background:transparent}
 <main class="wrap">
   <header class="hero">
     <div class="orbit" aria-hidden="true"></div>
-    <h1>Modular<br>Goes Späti</h1>
+    <h1 id="mgsName">Modular<br>Goes Späti</h1>
     <div class="round">
       <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 36 64 47 100 50 64 53 53 64 50 100 47 64 36 53 0 50 36 47 47 36 50 0Z"/></svg>
       <span id="heroNo">16TH</span>
@@ -255,11 +255,6 @@ button.ghost:hover{border-color:var(--magenta);background:transparent}
     </ul>
   </section>
 
-  <section class="support">
-    <p data-t="support"></p>
-    <a href="https://www.paypal.com/pool/9nIEyr3CqF?sr=ancr" target="_blank" rel="noopener" data-t="supportBtn"></a>
-  </section>
-
   <section class="legal" aria-label="Rechtliches / Legal">
     <p class="legal-en" data-t="legalNote"></p>
     <details id="impressum">
@@ -295,10 +290,7 @@ button.ghost:hover{border-color:var(--magenta);background:transparent}
         <h3>5. Hosting und Server-Logs</h3>
         <p>Diese Seite wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Zeitpunkt und Browsertyp, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert, das ein angemessenes Datenschutzniveau für die Übermittlung in die USA sicherstellt. Deine Sprachwahl (DE/EN) speichern wir nur lokal in deinem Browser. Schriften sind direkt in die Seite eingebettet, es werden keine Daten an Google oder andere Font-Anbieter übertragen. Wir setzen keine Tracking-Cookies.</p>
 
-        <h3>6. Spenden</h3>
-        <p>Der Link „Soundsystem unterstützen“ führt zu PayPal. Was dort passiert, regelt die Datenschutzerklärung von PayPal.</p>
-
-        <h3>7. Deine Rechte</h3>
+        <h3>6. Deine Rechte</h3>
         <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreib uns einfach eine Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
         <p class="fine">Stand: November 2026</p>
       </div>
@@ -545,5 +537,18 @@ selectTab(STATE==="open" ? "gl" : "nl");
 if(location.hash) openLegal(location.hash.slice(1));
 </script>
 
+<script>
+// 5x auf den Namen tippen (innerhalb von 3 s) -> interner Crew-Counter
+(function(){
+  const el=document.getElementById('mgsName');if(!el)return;
+  el.style.webkitTapHighlightColor='transparent';el.style.userSelect='none';
+  let n=0,t=null;
+  el.addEventListener('click',function(){
+    n++;clearTimeout(t);
+    if(n>=5){n=0;location.href='crew-cb40cf92.html';return;}
+    t=setTimeout(function(){n=0},3000);
+  });
+})();
+</script>
 </body>
 </html>
