@@ -246,6 +246,7 @@ button.ghost:hover{border-color:var(--magenta);background:transparent}
   <section class="archive" aria-labelledby="ar-h">
     <h2 id="ar-h" data-t="archive"></h2>
     <ul class="rounds">
+      <li><span class="no">#16</span><span class="when">13.11.2026</span><span class="who">Sensorium · Frank Funke · Varia Aves · Matze Sampler</span></li>
       <li><span class="no">#15</span><span class="when">09.10.2026</span><span class="who">Raw Image · VXLR · Varia Aves · Matze Sampler</span></li>
       <li><span class="no">#14</span><span class="when">11.09.2026</span><span class="who">Female Edition — Jessica Kert · Chang Rodrigues · Liminal Instinct · Dasha</span></li>
       <li><span class="no">#12</span><span class="when">19.06.2026</span><span class="who">Katerunser · Dshanna · Matze Sampler · Varia Aves</span></li>
@@ -299,6 +300,7 @@ button.ghost:hover{border-color:var(--magenta);background:transparent}
 
   <footer>
     <span>Modular Goes Späti · Berlin-Kreuzberg</span>
+    <span class="ig">Instagram: <a href="https://instagram.com/varia.aves" target="_blank" rel="noopener">@varia.aves</a></span>
     <span><a href="#impressum" data-open="impressum">Impressum</a> · <a href="#datenschutz" data-open="datenschutz">Datenschutz</a></span>
   </footer>
 </main>
@@ -335,14 +337,16 @@ const T = {
   de: {
     heroEntry: "Nur Gästeliste · Eintritt frei",
     tabGl: "Gästeliste", tabNl: "Nur Newsletter",
-    eyebrowOpen: "Gästeliste offen", eyebrowSoon: "Nächste Runde in Planung", eyebrowPast: "Danke fürs Kommen",
-    h2Open: "Trag dich ein", h2Soon: "Bald geht’s weiter", h2Past: "Bis zur nächsten Runde",
+    eyebrowOpen: "Gästeliste offen", eyebrowSoon: "Nächste Runde in Planung", eyebrowPast: "Danke fürs Kommen", eyebrowFull: "Gästeliste voll",
+    h2Open: "Trag dich ein", h2Soon: "Bald geht’s weiter", h2Past: "Bis zur nächsten Runde", h2Full: "Wir sind voll",
     introOpen: "Live-Modular, Synths und ein Späti in Kreuzberg. Die Plätze sind begrenzt, Einlass nur über die Gästeliste.",
     introSoon: "Datum und Lineup stehen noch nicht fest. Trag dich für den Newsletter ein, dann bekommst du die Einladung, sobald die Gästeliste öffnet.",
     introPast: "Runde #{last} ist vorbei. Die nächste ist in Planung. Mit dem Newsletter erfährst du als Erste*r davon.",
     lineupSoon: "Lineup folgt",
     closedSoon: "Die Gästeliste für #{nr} öffnet, sobald Datum und Lineup feststehen.",
     closedPast: "Die Gästeliste ist geschlossen. Die nächste Runde ist in Planung.",
+    introFull: "Wow, danke euch! Die Gästeliste für #{last} ist voll, mehr Leute passen diesmal leider nicht rein.",
+    closedFull: "Für diese Runde ist leider kein Platz mehr frei. Trag dich für den Newsletter ein, dann bekommst du die Einladung zur nächsten Runde direkt, sobald die Gästeliste öffnet. Wir freuen uns auf dich!",
     toNl: "Stattdessen Newsletter abonnieren",
     dateSoon: "Datum folgt",
     time: (s, e) => `${s}–${e} Uhr`,
@@ -370,14 +374,16 @@ const T = {
   en: {
     heroEntry: "Guestlist only · Free entry",
     tabGl: "Guestlist", tabNl: "Newsletter only",
-    eyebrowOpen: "Guestlist open", eyebrowSoon: "Next round in the works", eyebrowPast: "Thanks for coming",
-    h2Open: "Sign up", h2Soon: "More soon", h2Past: "Until next time",
+    eyebrowOpen: "Guestlist open", eyebrowSoon: "Next round in the works", eyebrowPast: "Thanks for coming", eyebrowFull: "Guestlist full",
+    h2Open: "Sign up", h2Soon: "More soon", h2Past: "Until next time", h2Full: "We’re full",
     introOpen: "Live modular, synths and a Späti in Kreuzberg. Spots are limited, entry via guestlist only.",
     introSoon: "Date and lineup aren’t set yet. Join the newsletter and you’ll get the invite as soon as the guestlist opens.",
     introPast: "Round #{last} is over. The next one is in the works. Join the newsletter to hear about it first.",
     lineupSoon: "Lineup to be announced",
     closedSoon: "The guestlist for #{nr} opens once date and lineup are set.",
     closedPast: "The guestlist is closed. The next round is in the works.",
+    introFull: "Wow, thank you! The guestlist for #{last} is full, we can’t fit anyone else in this time.",
+    closedFull: "Sorry, there’s no space left for this round. Join the newsletter and you’ll get the invite to the next round as soon as the guestlist opens. Hope to see you then!",
     toNl: "Join the newsletter instead",
     dateSoon: "Date to be announced",
     time: (s, e) => `${to12(s)}–${to12(e)}`,
@@ -409,6 +415,7 @@ function ordinal(n){const v=n%100;return n+(v>=11&&v<=13?"TH":({1:"ST",2:"ND",3:
 /* ---------- Status ---------- */
 function berlinToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin"}).format(new Date())}
 const STATE = !EVENT.date ? "soon" : (berlinToday() > EVENT.date ? "past" : "open");
+const FULL = STATE==="open" && !!EVENT.full;
 function fmtDate(lang){
   const d=new Date(EVENT.date+"T12:00:00");
   return lang==="de"
@@ -437,7 +444,7 @@ function render(){
   $("heroVenue").textContent = EVENT.venue+" · "+EVENT.address;
 
   // Intro
-  const key = {open:"Open",soon:"Soon",past:"Past"}[STATE];
+  const key = FULL ? "Full" : {open:"Open",soon:"Soon",past:"Past"}[STATE];
   $("introEyebrow").textContent = t["eyebrow"+key];
   $("gl-h").textContent = t["h2"+key];
   $("introText").textContent = t["intro"+key].replace("{last}",EVENT.nr);
@@ -449,9 +456,9 @@ function render(){
   if(STATE==="open" && EVENT.flyer){fl.src=EVENT.flyer;fl.alt=(LANG==="de"?"Flyer für Runde #":"Flyer for round #")+EVENT.nr;fl.hidden=false}else{fl.hidden=true}
 
   // Gästeliste offen oder zu
-  $("glForm").hidden = STATE!=="open";
-  $("glClosed").hidden = STATE==="open";
-  $("glClosedText").textContent = (STATE==="soon"?t.closedSoon:t.closedPast).replace("{nr}",EVENT.nr);
+  $("glForm").hidden = STATE!=="open" || FULL;
+  $("glClosed").hidden = STATE==="open" && !FULL;
+  $("glClosedText").textContent = (FULL?t.closedFull:(STATE==="soon"?t.closedSoon:t.closedPast)).replace("{nr}",EVENT.nr);
 
   // Fertig-Ansicht neu texten, falls sichtbar
   if (lastDone) showDone(lastDone.kind, lastDone.data);
@@ -533,7 +540,7 @@ function bindLegalLinks(){document.querySelectorAll("[data-open]").forEach(a=>{i
 
 /* ---------- Start ---------- */
 render();
-selectTab(STATE==="open" ? "gl" : "nl");
+selectTab(STATE==="open" && !FULL ? "gl" : "nl");
 if(location.hash) openLegal(location.hash.slice(1));
 </script>
 
